@@ -24,16 +24,16 @@ jobs:
           cache: maven
 
       - name: Plugin bauen
-        run: mvn -B clean package
+        run: mvn -B -f "$(find . -name pom.xml -not -path '*/target/*' | head -n 1)" clean package
 
       - name: JAR als Download bereitstellen
         uses: actions/upload-artifact@v4
         with:
           name: SchiggyPractice
-          path: target/SchiggyPractice.jar
+          path: "**/target/SchiggyPractice.jar"
 
       - name: Release erstellen (nur bei Tags wie v1.1.0)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: target/SchiggyPractice.jar
+          files: "**/target/SchiggyPractice.jar"
