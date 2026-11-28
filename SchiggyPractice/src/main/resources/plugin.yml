@@ -1,0 +1,271 @@
+name: SchiggyPractice
+version: 1.1.0
+main: net.schiggypvp.practice.SchiggyPractice
+api-version: '1.21'
+authors: [SchiggyPVP]
+description: Practice-, Duel-, Party-, Staff- und Punishment-System fuer SchiggyPVP
+softdepend: [LuckPerms]
+
+commands:
+  # ---- Spieler ----
+  prac:
+    description: Practice-Modus betreten/verlassen
+    usage: /prac [leave|kit|rtp]
+    permission: schiggy.use.prac
+  duel:
+    description: Spieler zu einem Duell herausfordern
+    usage: /duel <Spieler> [Kit] [Arena] | /duel accept|deny <Spieler>
+    permission: schiggy.use.duel
+  queue:
+    description: Queue oeffnen oder verlassen
+    usage: /queue [ranked|unranked|leave]
+    aliases: [q]
+    permission: schiggy.use.queue
+  spectate:
+    description: Einem Duell zuschauen
+    usage: /spectate <Spieler> | /spectate leave
+    aliases: [spec]
+    permission: schiggy.use.spectate
+  party:
+    description: Party-System
+    usage: /party help
+    aliases: [p]
+    permission: schiggy.use.party
+  pc:
+    description: Party-Chat
+    usage: /pc <Nachricht>
+    permission: schiggy.use.party
+  kiteditor:
+    description: Eigene Kit-Anordnung bauen
+    usage: /kiteditor [save|reset|cancel]
+    permission: schiggy.use.kiteditor
+  spawn:
+    description: Zum Spawn
+    usage: /spawn
+    permission: schiggy.use.spawn
+  stats:
+    description: Statistiken ansehen
+    usage: /stats [Spieler]
+    permission: schiggy.use.stats
+  leaderboard:
+    description: Bestenliste
+    usage: /leaderboard [kills|wins|elo|winstreak|practice] [kit]
+    aliases: [lb]
+    permission: schiggy.use.leaderboard
+
+  # ---- Staff ----
+  gmc:
+    description: Creative-Modus
+    usage: /gmc [Spieler]
+    permission: schiggy.staff.gamemode.creative
+  gms:
+    description: Survival-Modus
+    usage: /gms [Spieler]
+    permission: schiggy.staff.gamemode.survival
+  gmsp:
+    description: Spectator-Modus
+    usage: /gmsp [Spieler]
+    permission: schiggy.staff.gamemode.spectator
+  vanish:
+    description: Unsichtbar werden
+    usage: /vanish
+    aliases: [v]
+    permission: schiggy.staff.vanish
+  tp:
+    description: Zu einem Spieler teleportieren
+    usage: /tp <Spieler>
+    permission: schiggy.staff.tp
+  tphere:
+    description: Spieler zu dir holen
+    usage: /tphere <Spieler>
+    permission: schiggy.staff.tphere
+  punish:
+    description: Spieler bestrafen
+    usage: /punish <Spieler> <Grund> [Clip-URL]
+    permission: schiggy.punish
+  unpunish:
+    description: Strafen aufheben
+    usage: /unpunish <Spieler> [ban|mute]
+    permission: schiggy.punish.remove
+  banlogs:
+    description: Strafverlauf eines Spielers
+    usage: /banlogs <Spieler> [Seite]
+    permission: schiggy.banlogs
+  sus:
+    description: Liste verdaechtiger Spieler (Cheat-Flags)
+    usage: /sus
+    permission: schiggy.sus
+  susclear:
+    description: Flags eines Spielers loeschen
+    usage: /susclear <Spieler>
+    permission: schiggy.sus
+  susalerts:
+    description: Sus-Alerts an/aus
+    usage: /susalerts
+    permission: schiggy.sus.alerts
+
+  # ---- Admin ----
+  kit:
+    description: Kits verwalten
+    usage: /kit <create|update|delete|list|get|rule|icon|display|description|category>
+    permission: schiggy.admin
+  arena:
+    description: Arenen verwalten
+    usage: /arena [menu|create|delete|select|setpos1|setpos2|setspawn|spectator|modes|list|tp|help]
+    permission: schiggy.admin
+  setspawn:
+    description: Lobby-Spawn setzen
+    usage: /setspawn
+    permission: schiggy.admin
+  susflag:
+    description: Flag setzen (Anticheat-Anbindung)
+    usage: /susflag <Spieler> <Check> [VL] [Info]
+    permission: schiggy.admin
+  snpc:
+    description: NPCs verwalten
+    usage: /snpc <create|remove|list|actions>
+    permission: schiggy.admin
+  schiggy:
+    description: Admin-Befehl
+    usage: /schiggy reload
+    permission: schiggy.admin
+
+permissions:
+  # ================= Spieler-Bausteine (Standard: jeder) =================
+  schiggy.use.prac: {default: true}
+  schiggy.use.duel: {default: true}
+  schiggy.use.queue: {default: true}
+  schiggy.use.spectate: {default: true}
+  schiggy.use.party: {default: true}
+  schiggy.use.kiteditor: {default: true}
+  schiggy.use.spawn: {default: true}
+  schiggy.use.stats: {default: true}
+  schiggy.use.leaderboard: {default: true}
+  schiggy.player:
+    description: Rolle Spieler
+    default: true
+    children:
+      schiggy.use.prac: true
+      schiggy.use.duel: true
+      schiggy.use.queue: true
+      schiggy.use.spectate: true
+      schiggy.use.party: true
+      schiggy.use.kiteditor: true
+      schiggy.use.spawn: true
+      schiggy.use.stats: true
+      schiggy.use.leaderboard: true
+
+  # ================= Staff-Bausteine (Standard: niemand) =================
+  schiggy.staff.gamemode.creative: {default: false}
+  schiggy.staff.gamemode.survival: {default: false}
+  schiggy.staff.gamemode.spectator: {default: false}
+  schiggy.staff.gamemode.others: {default: false}
+  schiggy.staff.vanish: {default: false}
+  schiggy.staff.vanish.see: {default: false}
+  schiggy.staff.tp: {default: false}
+  schiggy.staff.tp.others: {default: false}
+  schiggy.staff.tphere: {default: false}
+  schiggy.punish.mute: {default: false}
+  schiggy.punish.ban: {default: false}
+  schiggy.punish.remove: {default: false}
+  schiggy.punish.alerts: {default: false}
+  schiggy.punish.exempt: {default: false}
+  schiggy.punish:
+    description: /punish benutzen (Mute/Ban brauchen zusaetzlich die jeweilige Permission)
+    default: false
+  schiggy.banlogs: {default: false}
+  schiggy.sus: {default: false}
+  schiggy.sus.alerts: {default: false}
+  schiggy.build: {default: false}
+  schiggy.bypass: {default: false}
+  schiggy.spawnelytra: {default: false}
+  schiggy.admin:
+    description: Kits, Arenen, NPCs, Spawn, Reload
+    default: false
+
+  # ================= Rollen =================
+  schiggy.group.tester:
+    description: Rolle Tester
+    default: false
+    children:
+      schiggy.player: true
+      schiggy.staff.gamemode.creative: true
+      schiggy.staff.gamemode.survival: true
+      schiggy.staff.gamemode.spectator: true
+      schiggy.staff.tp: true
+      schiggy.staff.vanish: true
+      schiggy.staff.vanish.see: true
+      schiggy.spawnelytra: true
+
+  schiggy.group.helper:
+    description: Rolle Helper
+    default: false
+    children:
+      schiggy.player: true
+      schiggy.staff.gamemode.survival: true
+      schiggy.staff.gamemode.spectator: true
+      schiggy.staff.vanish: true
+      schiggy.staff.vanish.see: true
+      schiggy.staff.tp: true
+      schiggy.staff.tphere: true
+      schiggy.punish: true
+      schiggy.punish.mute: true
+      schiggy.punish.alerts: true
+      schiggy.banlogs: true
+      schiggy.sus: true
+      schiggy.sus.alerts: true
+
+  schiggy.group.moderator:
+    description: Rolle Moderator
+    default: false
+    children:
+      schiggy.group.helper: true
+      schiggy.punish.ban: true
+      schiggy.staff.gamemode.others: true
+      schiggy.staff.tp.others: true
+
+  schiggy.group.admin:
+    description: Rolle Admin
+    default: false
+    children:
+      schiggy.group.moderator: true
+      schiggy.admin: true
+      schiggy.punish.remove: true
+      schiggy.punish.exempt: true
+      schiggy.staff.gamemode.creative: true
+      schiggy.build: true
+      schiggy.bypass: true
+      schiggy.spawnelytra: true
+
+  schiggy.group.developer:
+    description: Rolle Developer
+    default: false
+    children:
+      schiggy.player: true
+      schiggy.admin: true
+      schiggy.staff.gamemode.creative: true
+      schiggy.staff.gamemode.survival: true
+      schiggy.staff.gamemode.spectator: true
+      schiggy.staff.gamemode.others: true
+      schiggy.staff.tp: true
+      schiggy.staff.tp.others: true
+      schiggy.staff.tphere: true
+      schiggy.staff.vanish: true
+      schiggy.staff.vanish.see: true
+      schiggy.sus: true
+      schiggy.sus.alerts: true
+      schiggy.banlogs: true
+      schiggy.build: true
+      schiggy.bypass: true
+      schiggy.spawnelytra: true
+      schiggy.punish.exempt: true
+
+  schiggy.group.owner:
+    description: Rolle Owner (alles)
+    default: false
+    children:
+      schiggy.group.admin: true
+      schiggy.group.developer: true
+      schiggy.punish.ban: true
+      schiggy.punish.mute: true
+      schiggy.punish.remove: true

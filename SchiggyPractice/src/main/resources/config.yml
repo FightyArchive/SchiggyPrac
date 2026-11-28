@@ -1,0 +1,148 @@
+# ============================================================
+#  SchiggyPractice - config.yml
+#  Texte nutzen MiniMessage: <aqua>, <gradient:#00c6ff:#0072ff>, ...
+#  Nach Aenderungen: /schiggy reload
+# ============================================================
+
+lobby:
+  # Beim Joinen Inventar leeren und Lobby-Items geben
+  reset-on-join: true
+  # Faellt ein Spieler in der Lobby unter diese Y-Hoehe -> zurueck zum Spawn
+  void-y: -10
+
+duel:
+  countdown: 5
+  end-delay-seconds: 4
+  request-expire-seconds: 30
+  elo-k: 32
+  # Commands, die im Duell erlaubt sind (ohne Slash). Spieler mit schiggy.bypass duerfen alles.
+  allowed-commands: [msg, r, tell, w, pc, party, spectate]
+
+elo:
+  start: 1000
+  # Ranked-Matchmaking: erlaubte Elo-Differenz = base + per-second * Wartezeit
+  range-base: 100
+  range-per-second: 10
+
+party:
+  default-size: 4
+  # Hoehere Groessen ueber LuckPerms-Meta "party-size" oder Permission schiggy.party.size.<N>
+  max-size: 20
+
+practice:
+  spawn-protection-radius: 8
+  rtp-radius: 400
+  rtp-cooldown-seconds: 5
+  combat-seconds: 10
+  heal-on-kill: true
+  # Platzierte Bloecke verschwinden nach X Sekunden wieder
+  build: true
+  block-lifetime-seconds: 15
+  combat-allowed-commands: [msg, r, tell, w]
+
+# ---------------------------------------------------------------- Strafen
+punishments:
+  # Text, der gebannten Spielern am Ende des Kick-Bildschirms angezeigt wird
+  appeal: "Einspruch bitte ueber unseren Discord."
+  # Zusaetzlich nach der IP des Gebannten sperren (Alt-Accounts). Vorsicht bei geteilten IPs.
+  ip-check: false
+  # Befehle, die Gemutete nicht benutzen koennen (ohne Slash). "/party chat" wird automatisch gesperrt.
+  blocked-mute-commands: [msg, tell, w, whisper, r, reply, me, say, pc]
+  # Dauer: 30d, 6h, 1d12h, 90m ... oder "perm"
+  reasons:
+    racism:        {display: "Racism",         type: MUTE, duration: 30d}
+    hate_speech:   {display: "Hate Speech",    type: MUTE, duration: 6h}
+    cheating:      {display: "Cheating",       type: BAN,  duration: 3d}
+    lying_to_staff: {display: "Lying to Staff", type: BAN,  duration: 1d}
+    macros:        {display: "Macros",         type: BAN,  duration: 2d}
+    exploiting:    {display: "Exploiting",     type: BAN,  duration: 2d}
+    toxicity:      {display: "Toxicity",       type: MUTE, duration: 12h}
+
+sus:
+  # Eingebaute Mini-Checks (Reach + AutoClicker). Deinen Anticheat koppelst du ueber /susflag.
+  builtin-checks: true
+  reach: 3.8
+  max-cps: 22
+  expire-minutes: 30
+
+# ---------------------------------------------------------------- Scoreboard & Tab
+# Platzhalter: %date% %online% %inmatch% %inpractice% %queued% %queue% %waited% %elo% %wins% %losses%
+#              %kills% %deaths% %winstreak% %rank% %kit% %pkit% %opponent% %time% %ping%
+#              %pkills% %pdeaths% %streak% (Practice-Killstreak)
+scoreboard:
+  title: "<gradient:#00c6ff:#0072ff><bold>SCHIGGYPVP"
+  lobby:
+    - "<dark_gray>%date%"
+    - ""
+    - "<aqua>Rang <gray>%rank%"
+    - "<aqua>Elo <gray>%elo%"
+    - ""
+    - "<aqua>Wins <gray>%wins% <dark_gray>/ <aqua>Losses <gray>%losses%"
+    - "<aqua>Kills <gray>%kills% <dark_gray>/ <aqua>Deaths <gray>%deaths%"
+    - "<aqua>Winstreak <gray>%winstreak%"
+    - ""
+    - "<gray>Online: <white>%online% <dark_gray>| <gray>Im Match: <white>%inmatch%"
+    - ""
+    - "<aqua>schiggypvp.net"
+  queue:
+    - "<dark_gray>%date%"
+    - ""
+    - "<aqua>Queue"
+    - "%queue%"
+    - "<gray>Wartezeit: <white>%waited%"
+    - ""
+    - "<aqua>Elo <gray>%elo%"
+    - "<aqua>Winstreak <gray>%winstreak%"
+    - ""
+    - "<gray>In Queue: <white>%queued%"
+    - ""
+    - "<aqua>schiggypvp.net"
+  duel:
+    - "<dark_gray>%date%"
+    - ""
+    - "<aqua>Kit"
+    - "%kit%"
+    - "<aqua>Gegner <gray>%opponent%"
+    - "<aqua>Zeit <gray>%time%"
+    - ""
+    - "<aqua>Elo <gray>%elo%"
+    - "<aqua>Winstreak <gray>%winstreak%"
+    - "<aqua>Ping <gray>%ping%ms"
+    - ""
+    - "<aqua>schiggypvp.net"
+  spectate:
+    - "<dark_gray>%date%"
+    - ""
+    - "<aqua>Du schaust zu"
+    - "<aqua>Kit"
+    - "%kit%"
+    - "<aqua>Zeit <gray>%time%"
+    - ""
+    - "<aqua>schiggypvp.net"
+  practice:
+    - "<dark_gray>%date%"
+    - ""
+    - "<aqua>Kit"
+    - "%pkit%"
+    - ""
+    - "<aqua>Kills <gray>%pkills%"
+    - "<aqua>Deaths <gray>%pdeaths%"
+    - "<aqua>Killstreak <gray>%streak%"
+    - ""
+    - "<gray>Spieler: <white>%inpractice% <dark_gray>| <gray>Ping: <white>%ping%ms"
+    - ""
+    - "<aqua>schiggypvp.net"
+  editor:
+    - ""
+    - "<aqua>Kit-Editor"
+    - "<gray>/kiteditor save"
+    - "<gray>/kiteditor reset"
+    - "<gray>/kiteditor cancel"
+    - ""
+
+tab:
+  # Tablist nach LuckPerms-Prioritaet (Gruppen-Gewicht) sortieren: hoechstes Gewicht steht oben.
+  # Gesetzt wird das Gewicht mit: /lp group <gruppe> setweight <zahl>
+  sort-by-rank: true
+  header: "\n<gradient:#00c6ff:#0072ff><bold>SCHIGGYPVP</bold></gradient>\n<gray>Online: <white>%online%\n"
+  footer: "\n<gray>Ping: <white>%ping%ms\n"
